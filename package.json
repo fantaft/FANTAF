@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:db": "scripts/db-test.sh",
     "test:e2e": "node scripts/e2e.mjs",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:db && npm run test:e2e"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:db && npm run test:e2e",
+    "email:build": "node scripts/email-templates.mjs",
+    "email:check": "node scripts/email-templates.mjs --check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
