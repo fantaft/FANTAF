@@ -1,0 +1,61 @@
+# FANTAF progress
+
+Newest section on top. Status words: **Built** (code done, checks pass), **Live** (SQL returned true and the owner
+confirmed it), **Waiting** (waiting for the owner's answer).
+
+## Phase 1 — Foundation
+
+Status: **Built, waiting for the owner's SQL check** (branch `phase-1-foundation`, not yet merged to `main`).
+
+### What is in place
+
+- Next.js 16 (App Router, TypeScript, Tailwind v4) at the repository root.
+- Five addresses, each served by its own folder under `src/app/` through host-conditional rewrites
+  (`next.config.ts`) and blocked from direct folder access (`src/proxy.ts`):
+  customer (`www`), seller (`sellers`), driver (`driver`), staff (`ops`), Super Admin (`admin`).
+- Guarded addresses (seller, driver, staff, Super Admin) check `requirePermission()` on every page before anything
+  of the page is built. Nobody can sign in yet, so visitors see "Please sign in to continue."
+- Health check at `/api/health`: shows `ok: true` when every address variable is set; otherwise it lists the
+  missing variable names (never values).
+- Per-address home-screen manifest at `/<folder>/manifest.webmanifest` (no icons yet; they come from the logo).
+- Roles, permissions, profiles, audit log in the database (`supabase/migrations/0001_foundation.sql`), with row
+  level security, explicit grants, and two functions (`grant_role`, `revoke_role`) that write to the audit log.
+- English and Amharic message files with a test that both have the same keys; error codes in `src/lib/errors.ts`.
+- Money as whole santim; dates as dd.mm.yyyy in Africa/Addis_Ababa.
+- Colours from PLAN section 9 in `src/lib/theme.ts` and `src/app/globals.css` (a test keeps them equal).
+
+### Checks run (all passed)
+
+- `npm run lint`, `npm run typecheck`
+- `npm test` (unit tests: 31 passed)
+- `npm run build`
+- `npm run test:db` (local Postgres 16; migration applied twice, then 35 database checks passed)
+- `npm run test:e2e` (production build; 10 address and security checks passed)
+
+### Not in Phase 1 (on purpose)
+
+- Sign-in, sessions, codes and staff MFA: Phase 2. The Abiye repository could not be read (see decisions), so
+  these are built fresh in Phase 2.
+- Service worker for the home-screen apps (Phase 8), app icons (waiting for the owner's logo).
+
+### Owner steps for Phase 1
+
+1. Vercel: add the variables listed in `docs/ARCHITECTURE.md` (Production and Preview), then redeploy.
+2. Supabase: run `supabase/migrations/0001_foundation.sql` in the SQL Editor, then run its `-- CHECK:` query.
+   Tell Claude what it returned.
+3. Open `https://<your-www-address>/api/health` in a browser: it should show `"ok": true`.
+
+### Decisions made in Phase 1
+
+- The Abiye repository (`fantaft/abiye`) is not visible to this session, so Phase 1 is built fresh. Section 2 of
+  PLAN.md says to build the same foundations fresh in that case.
+- The app lives at the repository root (not in a subfolder), so Vercel's Root Directory stays empty.
+- Host-conditional rewrites are built at build time, so changing an address variable needs a redeploy.
+- Visitors who type an app folder (for example `/super-admin` on the customer address) get a plain "Not found".
+- Open questions in PLAN section 13: the first option is assumed until the owner answers.
+- Amharic text was written by Claude and should be checked by a native speaker before launch.
+
+### Next steps
+
+- Owner returns the SQL check result. When it is "true", set this phase to **Live** and merge the branch to `main`.
+- Phase 2: sellers and market (sign-in, seller sign-up and verification, products, loading points, commission).

@@ -1,0 +1,19 @@
+{
+  "app.name": "FANTAF",
+  "app.tagline": "Construction materials with transport",
+  "app.comingSoon": "This part of FANTAF is coming in a later phase.",
+  "app.customer.title": "Customer portal",
+  "app.seller.title": "Seller portal",
+  "app.driver.title": "Driver app",
+  "app.staff.title": "Operations (staff)",
+  "app.super-admin.title": "Admin (Super Admin)",
+  "nav.signIn": "Sign in",
+  "errors.AUTH_REQUIRED": "Please sign in to continue.",
+  "errors.PERMISSION_DENIED": "You do not have permission to open this page.",
+  "errors.NOT_FOUND": "This page was not found.",
+  "errors.VALIDATION_FAILED": "The information entered is not valid.",
+  "errors.ROLE_UNKNOWN": "This role does not exist.",
+  "errors.RATE_LIMITED": "Too many attempts. Please wait a little and try again.",
+  "errors.INTERNAL": "Something went wrong. Please try again.",
+  "common.tryAgain": "Try again"
+}

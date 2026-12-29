@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Colours mirror src/lib/theme.ts (PLAN.md section 9). tests/unit/theme.test.ts keeps them in step. */
+@theme {
+  --color-primary: #EA580C;
+  --color-charcoal: #1F2937;
+  --color-accent: #2563EB;
+  --color-background: #F4F4F5;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --font-sans: system-ui, "Segoe UI", Roboto, "Noto Sans Ethiopic", Arial, sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}

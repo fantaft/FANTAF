@@ -1,0 +1,19 @@
+{
+  "app.name": "FANTAF",
+  "app.tagline": "የግንባታ ዕቃዎች ከትራንስፖርት ጋር",
+  "app.comingSoon": "ይህ የFANTAF ክፍል በቀጣይ ደረጃ ይመጣል።",
+  "app.customer.title": "የደንበኞች መግቢያ",
+  "app.seller.title": "የሻጮች መግቢያ",
+  "app.driver.title": "የሾፌሮች መተግበሪያ",
+  "app.staff.title": "ኦፕሬሽን (ሠራተኞች)",
+  "app.super-admin.title": "አስተዳዳሪ (ዋና አስተዳዳሪ)",
+  "nav.signIn": "ግባ",
+  "errors.AUTH_REQUIRED": "ለመቀጠል እባክዎ ይግቡ።",
+  "errors.PERMISSION_DENIED": "ይህንን ገጽ ለመክፈት ፈቃድ የለዎትም።",
+  "errors.NOT_FOUND": "ይህ ገጽ አልተገኘም።",
+  "errors.VALIDATION_FAILED": "ያስገቡት መረጃ ትክክል አይደለም።",
+  "errors.ROLE_UNKNOWN": "ይህ ሚና የለም።",
+  "errors.RATE_LIMITED": "ብዙ ሙከራዎች ተደርገዋል። ትንሽ ቆይተው እንደገና ይሞክሩ።",
+  "errors.INTERNAL": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+  "common.tryAgain": "እንደገና ይሞክሩ"
+}
