@@ -184,5 +184,19 @@
   "errors.REQUEST_NOT_PENDING": "ይህ ጥያቄ ቀድሞ ተወስኗል።",
   "errors.REQUEST_NOT_APPROVED": "ይህ ጥያቄ ገና ጸድቋል ወይም መለያው ቀድሞ ተፈጥሯል።",
   "errors.VEHICLE_EXISTS": "በዚህ የሰሌዳ ቁጥር ተሽከርካሪ ቀድሞ ተመዝግቧል።",
-  "errors.MFA_REQUIRED": "ለመቀጠል እባክዎ የአረጋጋጭ መተግበሪያዎን ኮድ ያስገቡ።"
+  "errors.MFA_REQUIRED": "ለመቀጠል እባክዎ የአረጋጋጭ መተግበሪያዎን ኮድ ያስገቡ።",
+  "auth.adminIntro": "የከፍተኛ አስተዳዳሪ መግቢያ፦ ኢሜይልዎንና የይለፍ ቃልዎን ያስገቡ። ከዚያ ከአረጋጋጭ መተግበሪያዎ የሚመጣውን ባለ 6 አሃዝ ኮድ ያስገባሉ።",
+  "auth.password": "የይለፍ ቃል",
+  "auth.signInButton": "ግባ",
+  "auth.codeTitle": "የአረጋጋጭ ኮድዎን ያስገቡ",
+  "auth.codeIntro": "የአረጋጋጭ መተግበሪያዎን ይክፈቱ እና ለ FANTAF የሚታየውን ባለ 6 አሃዝ ኮድ ይጻፉ።",
+  "auth.code": "ባለ 6 አሃዝ ኮድ",
+  "auth.verifyButton": "አረጋግጥ እና ቀጥል",
+  "auth.setupTitle": "የአረጋጋጭ መተግበሪያዎን ያዘጋጁ",
+  "auth.setupIntro": "ይህንን ኮድ በ Google Authenticator፣ Microsoft Authenticator ወይም በመሰል መተግበሪያ ይቃኙ። ከዚያ መተግበሪያው የሚያሳየውን ባለ 6 አሃዝ ኮድ ይጻፉ።",
+  "auth.setupQrAlt": "ለአረጋጋጭ መተግበሪያዎ QR ኮድ",
+  "auth.setupSecret": "መቃኘት ካልቻሉ ይህንን ቁልፍ በመተግበሪያው ውስጥ ይጻፉ፦",
+  "auth.setupButton": "አረጋግጥ እና ቀጥል",
+  "auth.switchAccount": "ሌላ መለያ ተጠቀም",
+  "errors.MFA_CODE_INVALID": "ይህ ኮድ ትክክል አይደለም ወይም ጊዜው አልፎበታል። በመተግበሪያዎ ያለውን ኮድ ፈትሸው እንደገና ይሞክሩ።"
 }

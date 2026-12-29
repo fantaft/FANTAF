@@ -184,5 +184,19 @@
   "errors.REQUEST_NOT_PENDING": "This request has already been decided.",
   "errors.REQUEST_NOT_APPROVED": "This request is not approved, or its account was already created.",
   "errors.VEHICLE_EXISTS": "A vehicle with this plate number is already registered.",
-  "errors.MFA_REQUIRED": "Please sign in with your authenticator app code to continue."
+  "errors.MFA_REQUIRED": "Please sign in with your authenticator app code to continue.",
+  "auth.adminIntro": "Super Admin sign-in: enter your email and password. Next you will enter a 6-digit code from your authenticator app.",
+  "auth.password": "Password",
+  "auth.signInButton": "Sign in",
+  "auth.codeTitle": "Enter your authenticator code",
+  "auth.codeIntro": "Open your authenticator app and type the 6-digit code shown for FANTAF.",
+  "auth.code": "6-digit code",
+  "auth.verifyButton": "Verify and continue",
+  "auth.setupTitle": "Set up your authenticator app",
+  "auth.setupIntro": "Scan this code with Google Authenticator, Microsoft Authenticator or a similar app. Then type the 6-digit code the app shows.",
+  "auth.setupQrAlt": "QR code for your authenticator app",
+  "auth.setupSecret": "Cannot scan? Type this key into the app:",
+  "auth.setupButton": "Confirm and continue",
+  "auth.switchAccount": "Use a different account",
+  "errors.MFA_CODE_INVALID": "That code is not right or has expired. Check the code in your app and try again."
 }
