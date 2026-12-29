@@ -97,13 +97,21 @@ describe("addresses", () => {
 });
 
 describe("sign-in and seller screens", () => {
-  it("shows the emailed-link sign-in form on each guarded address", async () => {
-    for (const host of [HOSTS.seller, HOSTS.staff, HOSTS.admin]) {
+  it("shows the emailed-link sign-in form on the seller and staff addresses", async () => {
+    for (const host of [HOSTS.seller, HOSTS.staff]) {
       const res = await get("/sign-in", host);
       assert.equal(res.status, 200);
       assert.match(res.body, /Send sign-in link/);
       assert.match(res.body, /name="email"/);
     }
+  });
+
+  it("shows the Super Admin password sign-in (the database is unreachable in tests)", async () => {
+    const res = await get("/sign-in", HOSTS.admin);
+    assert.equal(res.status, 200);
+    assert.match(res.body, /name="password"/);
+    assert.match(res.body, /name="email"/);
+    assert.doesNotMatch(res.body, /Send sign-in link/);
   });
 
   it("sends a bad sign-in callback back to sign-in with a link error", async () => {
