@@ -15,7 +15,8 @@ export async function sendSignInLink(_previous: FormState, formData: FormData): 
   const origin = await appOrigin();
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: `${origin}/auth/callback`, shouldCreateUser: true },
+    // Sign-up is removed: only accounts created by FANTAF staff from an approved request can sign in.
+    options: { emailRedirectTo: `${origin}/auth/callback`, shouldCreateUser: false },
   });
   if (error) return { ok: false, code: "SIGN_IN_FAILED" };
   return { ok: true };

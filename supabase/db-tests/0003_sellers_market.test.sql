@@ -16,14 +16,14 @@ declare v_result text;
 begin
   begin
     execute format('set local role %I', p_role);
-    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true); perform set_config('request.jwt.claims', case when p_uid is null then '' else json_build_object('sub', p_uid, 'aal', 'aal2')::text end, true);
     execute p_sql;
     v_result := 'ok';
   exception when others then
     v_result := sqlstate || ' ' || sqlerrm;
   end;
   execute 'reset role';
-  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claim.sub', '', true); perform set_config('request.jwt.claims', '', true);
   return v_result;
 end;
 $$;
@@ -33,10 +33,10 @@ returns bigint language plpgsql as $$
 declare v_count bigint;
 begin
   execute format('set local role %I', p_role);
-  perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+  perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true); perform set_config('request.jwt.claims', case when p_uid is null then '' else json_build_object('sub', p_uid, 'aal', 'aal2')::text end, true);
   execute 'select count(*) from (' || p_sql || ') as q' into v_count;
   execute 'reset role';
-  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claim.sub', '', true); perform set_config('request.jwt.claims', '', true);
   return v_count;
 end;
 $$;
@@ -51,33 +51,30 @@ select pg_temp.check(
   (select full_name from public.profiles where id = '44444444-4444-4444-4444-444444444444') = 'Applicant One',
   'a sign-up creates the profile with the name it was given');
 
--- ---------------------------------------------------------------- registration
+-- ---------------------------------------------------------------- self-registration is removed (0005)
 select pg_temp.check(
   pg_temp.try_as('authenticated', '44444444-4444-4444-4444-444444444444',
-    $q$select public.seller_register('Abebe Cement Trading', '0000000001', '+251 911 000 001', 'Bole, Addis Ababa')$q$) = 'ok',
-  'an applicant registers a seller business');
-select pg_temp.check(
-  exists (select 1 from public.user_roles where user_id = '44444444-4444-4444-4444-444444444444' and role_code = 'seller'),
-  'registration gives the seller role');
-select pg_temp.check(
-  (select status from public.sellers where profile_id = '44444444-4444-4444-4444-444444444444') = 'pending',
-  'a new seller starts as pending');
-select pg_temp.check(
-  pg_temp.try_as('authenticated', '44444444-4444-4444-4444-444444444444',
-    $q$select public.seller_register('Second Try', '0000000009', '+251 911 000 009', 'Piassa')$q$) like '23505 SELLER_EXISTS%',
-  'a second registration for the same user is refused (SELLER_EXISTS)');
-select pg_temp.check(
-  pg_temp.try_as('authenticated', '55555555-5555-5555-5555-555555555555',
-    $q$select public.seller_register('Copycat Trading', '0000000001', '+251 911 000 002', 'Megenagna')$q$) like '23505 TIN_TAKEN%',
-  'the same TIN cannot be used twice (TIN_TAKEN)');
-select pg_temp.check(
-  pg_temp.try_as('authenticated', '66666666-6666-6666-6666-666666666666',
-    $q$select public.seller_register('Bad TIN Trading', '12345', '+251 911 000 003', 'Kazanchis')$q$) like '22023 VALIDATION_FAILED%',
-  'a TIN that is not 10 digits is refused (VALIDATION_FAILED)');
+    $q$select public.seller_register('Abebe Cement Trading', '0000000001', '+251 911 000 001', 'Bole, Addis Ababa')$q$) like '42501%',
+  'a signed-in user cannot register a seller business by themselves');
 select pg_temp.check(
   pg_temp.try_as('anon', null,
     $q$select public.seller_register('Anon Trading', '0000000004', '+251 911 000 004', 'Kirkos')$q$) like '42501%',
   'anonymous visitors cannot register a seller');
+
+-- The seller row is created the way approval creates it (by FANTAF staff, after the request is approved).
+insert into public.sellers (profile_id, business_name, tin, phone, address)
+values ('44444444-4444-4444-4444-444444444444', 'Abebe Cement Trading', '0000000001', '+251 911 000 001', 'Bole, Addis Ababa');
+insert into public.user_roles (user_id, role_code) values ('44444444-4444-4444-4444-444444444444', 'seller')
+on conflict (user_id, role_code) do nothing;
+insert into public.audit_log (actor_id, action, target_type, target_id, details)
+values (null, 'seller.register', 'seller', '44444444-4444-4444-4444-444444444444', '{}'::jsonb);
+
+select pg_temp.check(
+  exists (select 1 from public.user_roles where user_id = '44444444-4444-4444-4444-444444444444' and role_code = 'seller'),
+  'the approved seller has the seller role');
+select pg_temp.check(
+  (select status from public.sellers where profile_id = '44444444-4444-4444-4444-444444444444') = 'pending',
+  'a new seller starts as pending');
 
 -- ---------------------------------------------------------------- what a seller can and cannot see
 select pg_temp.check(
@@ -111,7 +108,7 @@ declare v_seller uuid;
 begin
   select id into v_seller from public.sellers where profile_id = '44444444-4444-4444-4444-444444444444';
   set local role authenticated;
-  perform set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  perform set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true); perform set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","aal":"aal2"}', true);
   perform public.staff_set_seller_status(v_seller, 'verified');
   reset role;
 end $$;
@@ -190,7 +187,7 @@ declare v_seller uuid;
 begin
   select id into v_seller from public.sellers where profile_id = '44444444-4444-4444-4444-444444444444';
   set local role authenticated;
-  perform set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  perform set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true); perform set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","aal":"aal2"}', true);
   perform public.staff_set_seller_commission(v_seller, 12.5);
   reset role;
 end $$;

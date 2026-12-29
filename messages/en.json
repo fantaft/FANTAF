@@ -179,5 +179,10 @@
   "admin.payments.save": "Save bank details",
   "admin.payments.amount": "Amount",
   "admin.payments.delivery": "Delivery",
-  "admin.payments.company": "Company"
+  "admin.payments.company": "Company",
+  "errors.DOMAIN_NOT_ALLOWED": "This email domain is not allowed. Please use an email address from an approved provider, such as gmail.com.",
+  "errors.REQUEST_NOT_PENDING": "This request has already been decided.",
+  "errors.REQUEST_NOT_APPROVED": "This request is not approved, or its account was already created.",
+  "errors.VEHICLE_EXISTS": "A vehicle with this plate number is already registered.",
+  "errors.MFA_REQUIRED": "Please sign in with your authenticator app code to continue."
 }
