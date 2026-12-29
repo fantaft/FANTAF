@@ -1,5 +1,5 @@
-import { AppFrame } from "@/components/app-frame";
+import { AdminConsole } from "@/components/admin/admin-console";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <AppFrame app="super-admin">{children}</AppFrame>;
+  return <AdminConsole>{children}</AdminConsole>;
 }
