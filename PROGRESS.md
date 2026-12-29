@@ -3,6 +3,43 @@
 Newest section on top. Status words: **Built** (code done, checks pass), **Live** (SQL returned true and the owner
 confirmed it), **Waiting** (waiting for the owner's answer).
 
+## Phase 3 — Customers and ordering
+
+Status: **Built**, waiting for the owner. Branch `phase-3-customers-ordering`, not merged to `main`. Not live until the owner runs migration 0004 and answers "Returned true" to its CHECK query.
+
+### What is in place
+
+- **Company accounts:** a signed-in customer registers a company (name, TIN, phone, address). FANTAF verifies it by hand on the Super Admin companies page (`/companies`). Until then the company cannot order.
+- **Delivery sites:** a verified company adds sites with a map point inside Ethiopia.
+- **Cart:** add products from the market, change quantities, remove lines. One seller per order (a second seller is refused). Quantities respect the seller's minimum order and stock. A product that leaves the market can still be removed from the cart.
+- **Ordering:** the site and a delivery date from tomorrow (Addis Ababa time) up to 60 days ahead. The database re-checks stock and prices under a row lock, reserves the stock, and stores the prices at the time of the order. The order reference looks like `FTF-2612-00001`.
+- **Bank transfer:** the order shows FANTAF's bank details (set by Super Admin on `/payments`). The customer sends the transfer reference, and staff confirm the money arrived. Only then the order is "Paid". The customer can cancel while the order is awaiting payment; the stock goes back.
+- **Permissions:** staff verify companies with `customers.manage` and confirm payments with `payments.verify`. Bank details need `settings.manage`. The Super Admin has all of them. To let a staff member confirm payments, the Super Admin grants `payments.verify` in the Phase 1 permission screens (`grant_permission`).
+- **Migration** `supabase/migrations/0004_customers_ordering.sql`: companies, delivery sites, cart, orders, order items, payments, the checked functions and the bank details columns.
+
+Not in Phase 3 (on purpose): sellers do not see or accept orders yet (Phase 5), transport and truck prices (Phase 4), payment gateway (later, as agreed), invoices and VAT (Phase 7).
+
+### Checks run (all passed)
+
+- `npm run lint`, `npm run typecheck`, `npm test` (54 unit tests), `npm run build`
+- `npm run test:db` (148 database checks, including 0004)
+- `npm run test:e2e` (18 checks, including the customer cart, orders and company pages and the Super Admin payments page)
+- The migration CHECK query returns true on a freshly migrated database.
+
+### Not tested live (on purpose, and why)
+
+- Real company verification, real bank transfers and real orders need the live site and a real account. The owner's live test after the steps below is the real check.
+- Screens show English for now; the Amharic text for the new screens is in the message file and should be reviewed by a native speaker.
+
+### Owner steps
+
+1. Supabase → SQL Editor → New query: paste `supabase/migrations/0004_customers_ordering.sql` (full text in the chat), run it. Then run its `-- CHECK:` query and report what it returns.
+2. Super Admin → Payments page (`https://admin.fantaf.xyz/payments`): enter FANTAF's bank name, account number and account name, then "Save bank details". Customers see these on their orders page.
+3. Merge `phase-3-customers-ordering` into `main` only after your go-ahead, then promote the deployment in Vercel as before.
+4. Test: register a company on `https://fantaf.xyz/company`, verify it on `https://admin.fantaf.xyz/companies`, add a site, add products to the cart from `https://fantaf.xyz`, place an order, and report the transfer reference. Confirm it on `https://admin.fantaf.xyz/payments`.
+
+---
+
 ## Phase 2 — Sellers and market
 
 Status: **Live** — migration 0003 CHECK returned true and the owner confirmed the live site (sign-in page, health check ok, 29 Dec 2026). Promoted to production from branch `phase-2-sellers-market`; not yet merged to `main`.

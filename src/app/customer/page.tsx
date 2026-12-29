@@ -1,6 +1,9 @@
+import { MarketAddForm } from "@/components/customer/customer-sections";
+import { getCurrentUser } from "@/lib/auth-guard";
 import { formatEtbFromSantim } from "@/lib/format";
 import { t, type MessageKey } from "@/lib/i18n";
 import { createPublicSupabaseClient } from "@/lib/supabase/public";
+import Link from "next/link";
 
 // Public market list: only the market view is read (verified sellers, active products, stock above zero).
 export const dynamic = "force-dynamic";
@@ -30,7 +33,7 @@ async function loadMarket(): Promise<MarketRow[]> {
 }
 
 export default async function Page() {
-  const products = await loadMarket();
+  const [products, user] = await Promise.all([loadMarket(), getCurrentUser()]);
   return (
     <section className="mx-auto max-w-4xl space-y-6">
       <h1 className="text-2xl font-bold text-charcoal">{t("app.customer.title")}</h1>
@@ -39,16 +42,23 @@ export default async function Page() {
         {products.length === 0 && <p className="mt-3 text-charcoal/70">{t("market.empty")}</p>}
         <ul className="mt-4 divide-y divide-charcoal/10">
           {products.map((product) => (
-            <li key={product.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
-              <div>
-                <p className="font-semibold text-charcoal">{product.name}</p>
-                <p className="text-sm text-charcoal/70">
-                  {t(`category.${product.category}` as MessageKey)} · {t("market.seller")}: {product.seller_name} · {t("market.minimumOrder")}: {product.minimum_order}
+            <li key={product.id} className="space-y-3 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-semibold text-charcoal">{product.name}</p>
+                  <p className="text-sm text-charcoal/70">
+                    {t(`category.${product.category}` as MessageKey)} · {t("market.seller")}: {product.seller_name} · {t("market.minimumOrder")}: {product.minimum_order}
+                  </p>
+                </div>
+                <p className="font-semibold text-charcoal">
+                  {formatEtbFromSantim(product.price_per_unit_santim)} / {t(`unit.${product.unit}` as MessageKey)}
                 </p>
               </div>
-              <p className="font-semibold text-charcoal">
-                {formatEtbFromSantim(product.price_per_unit_santim)} / {t(`unit.${product.unit}` as MessageKey)}
-              </p>
+              {user ? (
+                <MarketAddForm productId={product.id} minimumOrder={product.minimum_order} />
+              ) : (
+                <Link href="/sign-in" className="text-sm font-semibold text-primary underline">{t("market.signInToOrder")}</Link>
+              )}
             </li>
           ))}
         </ul>

@@ -129,3 +129,26 @@ describe("sign-in and seller screens", () => {
     assert.equal(JSON.parse(res.body).ok, true);
   });
 });
+
+describe("customer company, cart and orders", () => {
+  it("asks visitors to sign in before they can use the cart, orders or company page", async () => {
+    for (const path of ["/cart", "/orders", "/company"]) {
+      const res = await get(path, HOSTS.customer);
+      assert.equal(res.status, 200, path);
+      assert.match(res.body, /Please sign in to continue\./, path);
+    }
+  });
+
+  it("shows the market with a sign-in prompt in place of the add-to-cart buttons", async () => {
+    const res = await get("/", HOSTS.customer);
+    assert.doesNotMatch(res.body, /Add to cart/);
+  });
+
+  it("asks visitors to sign in on the Super Admin payments and companies pages", async () => {
+    for (const path of ["/payments", "/companies"]) {
+      const res = await get(path, HOSTS.admin);
+      assert.equal(res.status, 200, path);
+      assert.match(res.body, /Please sign in to continue\./, path);
+    }
+  });
+});
