@@ -58,6 +58,10 @@ export const PERMISSIONS = [
   "customer_orders.read",
   "customer_company.manage",
   "customer_invoices.read",
+
+  // Accounts and admin settings (Super Admin)
+  "accounts.manage",
+  "email_domains.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
