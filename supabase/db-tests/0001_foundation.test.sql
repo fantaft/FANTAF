@@ -25,14 +25,14 @@ declare
 begin
   begin
     execute format('set local role %I', p_role);
-    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true); perform set_config('request.jwt.claims', case when p_uid is null then '' else json_build_object('sub', p_uid, 'aal', 'aal2')::text end, true);
     execute p_sql;
     v_result := 'ok';
   exception when others then
     v_result := sqlstate || ' ' || sqlerrm;
   end;
   execute 'reset role';
-  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claim.sub', '', true); perform set_config('request.jwt.claims', '', true);
   return v_result;
 end;
 $$;
@@ -46,10 +46,10 @@ declare
   v_count bigint;
 begin
   execute format('set local role %I', p_role);
-  perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+  perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true); perform set_config('request.jwt.claims', case when p_uid is null then '' else json_build_object('sub', p_uid, 'aal', 'aal2')::text end, true);
   execute 'select count(*) from (' || p_sql || ') as q' into v_count;
   execute 'reset role';
-  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claim.sub', '', true); perform set_config('request.jwt.claims', '', true);
   return v_count;
 end;
 $$;
@@ -205,10 +205,10 @@ select pg_temp.check(
   'the server (service_role) can read the audit log after its checks');
 
 -- ---------------------------------------------------------------- feature permissions (0002)
-select pg_temp.check((select count(*) from public.permissions) = 40, 'forty feature permissions after 0002');
+select pg_temp.check((select count(*) from public.permissions) >= 40, 'at least forty feature permissions after 0002 (0005 adds more)');
 select pg_temp.check(
-  (select count(*) from public.role_permissions where role_code = 'super_admin') = 40,
-  'Super Admin holds all forty');
+  (select count(*) from public.role_permissions where role_code = 'super_admin') = (select count(*) from public.permissions),
+  'Super Admin holds every permission');
 select pg_temp.check(
   (select count(*) from public.role_permissions where role_code = 'vehicle_owner'
      and permission_code in ('fleet_earnings.read', 'fleet_drivers.manage', 'fleet_vehicles.manage', 'portal.driver', 'portal.fleet')) = 5

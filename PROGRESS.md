@@ -3,6 +3,34 @@
 Newest section on top. Status words: **Built** (code done, checks pass), **Live** (SQL returned true and the owner
 confirmed it), **Waiting** (waiting for the owner's answer).
 
+## Phase A — Accounts, request forms and two-factor sign-in
+
+Status: **Built in part, Waiting** — migration `0005_accounts.sql` is written and tested locally. Not yet run in Supabase, so not live.
+
+### What is in place (database)
+
+- **Sign-up removed:** the email sign-in link can no longer create accounts (`shouldCreateUser: false`). Self-registration for sellers and companies is taken away from signed-in users. Accounts come only from an approved request.
+- **Account requests:** a visitor fills a form for customer (company or individual), seller or driver. The database checks every field, the email domain, and allows at most three requests per email per day.
+- **Driver requests** include the truck owner's details (name, phone, email, TIN) and the vehicle (plate, type, make and model, year, payload).
+- **Email domains:** the Super Admin decides which domains are allowed (starts with gmail.com, hotmail.com, outlook.com, yahoo.com, live.com). New permission `email_domains.manage`.
+- **Approval:** `accounts.manage` lists, approves or rejects requests (a rejection needs a reason). The server then creates the login accounts and calls `account_request_link` to create the company, seller, or driver and vehicle rows and give the roles.
+- **Two-factor rule:** every role except driver needs the authenticator code (aal2). The seller, company and permission checks refuse a password-only session. A driver-only account signs in with a password.
+- **Tests:** `supabase/db-tests/0005_accounts.test.sql` (new). The earlier database tests now set the sign-in claims and build sellers and companies the way approval does, because self-registration is removed.
+
+### Still to build (next steps)
+
+- Request forms on the public sites, Super Admin queue, and domain page (app code).
+- Server action that creates the login accounts with the secret key (after validation and rate limiting).
+- Password plus authenticator enrolment and sign-in for customers, sellers and staff; password-only sign-in for drivers.
+- Phase B (general page managed by Super Admin) and Phase C (editable Amharic/English texts) are not started.
+
+### Owner steps
+
+- Run `supabase/migrations/0005_accounts.sql` in the Supabase SQL Editor (the file is in the repository's `supabase/migrations` folder). Ask me for the check result.
+- Supabase Dashboard → Authentication → Sign In / Providers: confirm "Allow new users to sign up" is **off**.
+- Supabase Dashboard → Authentication → Multi-Factor: TOTP enabled.
+- Vercel → Project → Settings → Environment Variables: `SUPABASE_SECRET_KEY` for Production and Preview (set in Vercel only).
+
 ## Phase 3 — Customers and ordering
 
 Status: **Live** — migration 0004 CHECK returned true (owner, 29 Dec 2026). Merged to `main` on the owner's instruction.

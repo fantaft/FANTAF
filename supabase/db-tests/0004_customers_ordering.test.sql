@@ -16,14 +16,14 @@ declare v_result text;
 begin
   begin
     execute format('set local role %I', p_role);
-    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true); perform set_config('request.jwt.claims', case when p_uid is null then '' else json_build_object('sub', p_uid, 'aal', 'aal2')::text end, true);
     execute p_sql;
     v_result := 'ok';
   exception when others then
     v_result := sqlstate || ' ' || sqlerrm;
   end;
   execute 'reset role';
-  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claim.sub', '', true); perform set_config('request.jwt.claims', '', true);
   return v_result;
 end;
 $$;
@@ -33,10 +33,10 @@ returns bigint language plpgsql as $$
 declare v_count bigint;
 begin
   execute format('set local role %I', p_role);
-  perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+  perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true); perform set_config('request.jwt.claims', case when p_uid is null then '' else json_build_object('sub', p_uid, 'aal', 'aal2')::text end, true);
   execute 'select count(*) from (' || p_sql || ') as q' into v_count;
   execute 'reset role';
-  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claim.sub', '', true); perform set_config('request.jwt.claims', '', true);
   return v_count;
 end;
 $$;
@@ -69,26 +69,24 @@ insert into public.user_roles (user_id, role_code, granted_by) values
   ('77777777-7777-7777-7777-777777777775', 'super_admin', '77777777-7777-7777-7777-777777777775');
 
 -- ---------------------------------------------------------------- company registration and verification
+-- Self-registration is removed (0005): signed-in users are refused, and FANTAF staff create the company on approval.
 select pg_temp.check(
   pg_temp.try_as('authenticated', '77777777-7777-7777-7777-777777777773',
-    $q$select public.company_register('Bee Construction PLC', '0000000301', '+251 911 000 301', 'Bole, Addis Ababa')$q$) = 'ok',
-  'a customer registers a company');
+    $q$select public.company_register('Bee Construction PLC', '0000000301', '+251 911 000 301', 'Bole, Addis Ababa')$q$) like '42501%',
+  'a signed-in user cannot register a company by themselves');
+
+insert into public.companies (profile_id, name, tin, phone, address) values
+  ('77777777-7777-7777-7777-777777777773', 'Bee Construction PLC', '0000000301', '+251 911 000 301', 'Bole, Addis Ababa'),
+  ('77777777-7777-7777-7777-777777777774', 'Cee Builders', '0000000302', '+251 911 000 302', 'Megenagna');
+insert into public.user_roles (user_id, role_code) values
+  ('77777777-7777-7777-7777-777777777773', 'customer'),
+  ('77777777-7777-7777-7777-777777777774', 'customer')
+on conflict (user_id, role_code) do nothing;
+
 select pg_temp.check(
   (select status from public.companies where profile_id = '77777777-7777-7777-7777-777777777773') = 'pending'
   and exists (select 1 from public.user_roles where user_id = '77777777-7777-7777-7777-777777777773' and role_code = 'customer'),
   'a new company starts pending and gets the customer role');
-select pg_temp.check(
-  pg_temp.try_as('authenticated', '77777777-7777-7777-7777-777777777773',
-    $q$select public.company_register('Second Company', '0000000309', '+251 911 000 309', 'Piassa')$q$) like '23505 COMPANY_EXISTS%',
-  'a second company for the same user is refused (COMPANY_EXISTS)');
-select pg_temp.check(
-  pg_temp.try_as('authenticated', '77777777-7777-7777-7777-777777777774',
-    $q$select public.company_register('Cee Builders', '0000000301', '+251 911 000 302', 'Megenagna')$q$) like '23505 TIN_TAKEN%',
-  'the same TIN cannot be used twice (TIN_TAKEN)');
-select pg_temp.check(
-  pg_temp.try_as('authenticated', '77777777-7777-7777-7777-777777777774',
-    $q$select public.company_register('Cee Builders', '0000000302', '+251 911 000 302', 'Megenagna')$q$) = 'ok',
-  'a second customer company registers');
 select pg_temp.check(
   pg_temp.try_as('authenticated', '77777777-7777-7777-7777-777777777773',
     $q$select public.cart_set_item('88888888-8888-8888-8888-888888888881', 10)$q$) like '42501 COMPANY_NOT_VERIFIED%',

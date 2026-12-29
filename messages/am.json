@@ -179,5 +179,10 @@
   "admin.payments.save": "የባንክ ዝርዝሩን አስቀምጥ",
   "admin.payments.amount": "መጠን",
   "admin.payments.delivery": "ማድረሻ",
-  "admin.payments.company": "ኩባንያ"
+  "admin.payments.company": "ኩባንያ",
+  "errors.DOMAIN_NOT_ALLOWED": "ይህ የኢሜይል ጎራ አይፈቀድም። እባክዎ ከተፈቀደ አቅራቢ የሆነ ኢሜይል ይጠቀሙ፣ ለምሳሌ gmail.com።",
+  "errors.REQUEST_NOT_PENDING": "ይህ ጥያቄ ቀድሞ ተወስኗል።",
+  "errors.REQUEST_NOT_APPROVED": "ይህ ጥያቄ ገና ጸድቋል ወይም መለያው ቀድሞ ተፈጥሯል።",
+  "errors.VEHICLE_EXISTS": "በዚህ የሰሌዳ ቁጥር ተሽከርካሪ ቀድሞ ተመዝግቧል።",
+  "errors.MFA_REQUIRED": "ለመቀጠል እባክዎ የአረጋጋጭ መተግበሪያዎን ኮድ ያስገቡ።"
 }
