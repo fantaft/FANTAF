@@ -12,6 +12,14 @@ export const ADMIN_NAV: { group: MessageKey; links: { href: string; label: Messa
       { href: "/sellers", label: "nav.sellers" },
     ],
   },
+  {
+    group: "console.fleet",
+    links: [
+      { href: "/fleet/vehicles", label: "console.vehicles" },
+      { href: "/fleet/owners", label: "console.owners" },
+      { href: "/fleet/drivers", label: "console.drivers" },
+    ],
+  },
   { group: "console.settings", links: [{ href: "/settings/email-domains", label: "console.emailDomains" }] },
   { group: "console.billing", links: [{ href: "/payments", label: "nav.payments" }] },
   { group: "console.content", links: [{ href: "/content", label: "console.content" }] },
