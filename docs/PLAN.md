@@ -231,3 +231,24 @@ OpenRouteService) around launch.
 - Languages: English + Amharic, or also Afaan Oromo? (Phase 1)
 - HR / service portals and team chat: now or later? (after Phase 8)
 ```
+
+### Owner answers (recorded 29 Dec 2026)
+
+Answers supersede the questions above. Where an answer changes a phase, the phase note says so.
+
+1. Domain: **fantaf.xyz**.
+2. Transport prices are set by FANTAF's admin. (Phase 4)
+3. Customers may **not** use their own truck; all transport goes through FANTAF. (Phase 3)
+4. **Transport-only trips** are allowed for goods bought elsewhere. (Phase 5)
+5. Customer pays **FANTAF**; FANTAF pays the seller (and the vehicle owner/driver payout). (Phase 6)
+6. Company customers pay by **monthly invoice**. (Phase 6)
+7. **VAT and TIN** appear on invoices. (Phase 6)
+8. Dispatch: **no first-come race**. When a trip is ready, a Telegram bot messages all available drivers in the
+   city of the loading point, and the driver app shows the same job. The bot also messages the truck owner and the
+   driver once a job is assigned. (Phase 5)
+9. **FANTAF staff choose the truck** for each request, based on the order. Customers do not pick a truck type.
+   (Phase 4/5)
+10. Coverage: **all cities in Ethiopia**, not only Addis Ababa. (Phase 4: routing, prices and geocoding must work
+    nationwide.)
+11. Languages: **English and Amharic** only. (Phase 1, already in place)
+12. HR, service portals and team chat: the owner says they can be built whenever suits; not scheduled yet.

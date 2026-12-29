@@ -52,7 +52,7 @@ Status: **Built, waiting for the owner's SQL check** (branch `phase-1-foundation
 - The app lives at the repository root (not in a subfolder), so Vercel's Root Directory stays empty.
 - Host-conditional rewrites are built at build time, so changing an address variable needs a redeploy.
 - Visitors who type an app folder (for example `/super-admin` on the customer address) get a plain "Not found".
-- Domain: fantaf.xyz (owner's choice). Other PLAN section 13 questions: the plan's default is assumed until the owner answers.
+- Owner answers to PLAN section 13 are recorded at the end of docs/PLAN.md. Main points: domain fantaf.xyz; FANTAF admin sets transport prices; no customer-owned trucks; customers pay FANTAF, FANTAF pays sellers and owners; monthly invoices with VAT and TIN; FANTAF staff choose the truck; Telegram bot + driver app dispatch to all drivers in the loading city (not first-come); nationwide coverage; English and Amharic only.
 - Amharic text was written by Claude and should be checked by a native speaker before launch.
 
 ### Next steps
