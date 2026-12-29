@@ -3,6 +3,17 @@
 Newest section on top. Status words: **Built** (code done, checks pass), **Live** (SQL returned true and the owner
 confirmed it), **Waiting** (waiting for the owner's answer).
 
+## Fleet section of the Super Admin console (vehicles)
+
+Status: **Built, Waiting** — migration `0006_fleet_admin.sql` is written and tested locally (database checks pass). It is not yet run in Supabase, so the Vehicles page shows an error until it is.
+
+- Vehicles page at admin.fantaf.xyz/fleet/vehicles: add a truck for a truck owner, edit its type, make, year, payload, and switch it off, assign one driver per truck.
+- Truck owners and Drivers pages are placeholders for the next step.
+- Vehicle documents (registration, insurance, road-worthiness): **not built yet**. Uploads need the Cloudmersive virus-scan key in Vercel and a private storage bucket. Owner to confirm the key is set first.
+- Permission `fleet.manage` (Super Admin holds it).
+
+Owner steps: run `supabase/migrations/0006_fleet_admin.sql` in the Supabase SQL Editor and send me the check result.
+
 ## Phase A — Accounts, request forms and two-factor sign-in
 
 Status: **Migration live, app screens Built in part** — migration 0005 CHECK returned true (owner, 29 Dec 2026). The request forms, Super Admin queue, domain page and sign-in screens are not built yet.

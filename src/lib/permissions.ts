@@ -62,6 +62,7 @@ export const PERMISSIONS = [
   // Accounts and admin settings (Super Admin)
   "accounts.manage",
   "email_domains.manage",
+  "fleet.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

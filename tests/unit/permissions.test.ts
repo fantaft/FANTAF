@@ -8,7 +8,7 @@ describe("permission matrix", () => {
 
   it("gives every feature exactly one permission code (no duplicates)", () => {
     expect(new Set(PERMISSIONS).size).toBe(PERMISSIONS.length);
-    expect(PERMISSIONS.length).toBe(42);
+    expect(PERMISSIONS.length).toBe(43);
   });
 
   it("keeps sellers, drivers and customers to their own portal and features", () => {
