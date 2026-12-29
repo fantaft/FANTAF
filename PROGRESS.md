@@ -52,7 +52,7 @@ Status: **Built, waiting for the owner's SQL check** (branch `phase-1-foundation
 - The app lives at the repository root (not in a subfolder), so Vercel's Root Directory stays empty.
 - Host-conditional rewrites are built at build time, so changing an address variable needs a redeploy.
 - Visitors who type an app folder (for example `/super-admin` on the customer address) get a plain "Not found".
-- Open questions in PLAN section 13: the first option is assumed until the owner answers.
+- Domain: fantaf.xyz (owner's choice). Other PLAN section 13 questions: the plan's default is assumed until the owner answers.
 - Amharic text was written by Claude and should be checked by a native speaker before launch.
 
 ### Next steps

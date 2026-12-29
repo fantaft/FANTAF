@@ -42,11 +42,11 @@ Remove every Abiye name, logo, colour, domain, text and email from the copy.
 
 | App | Address | Users | Main screens |
 | --- | --- | --- | --- |
-| Customer portal | www.fantaf.com | Construction companies, builders | Market, product page, cart, quote with transport, orders, live truck tracking, delivery sites, company users, invoices |
-| Seller portal | sellers.fantaf.com | Factories and suppliers | Orders to accept, loading slots, products and prices, loading points, staff, statements |
-| Driver app | driver.fantaf.com | Drivers and vehicle owners | Job board with pick-up dates, my trips, trip steps, my pay; owners: Fleet (vehicles, drivers, trips, earnings) |
-| Admin (staff) | ops.fantaf.com | FANTAF staff, dispatchers | Orders, trips, dispatch board, sellers, customers, fleet, verifications, payments, disputes |
-| Admin (Super Admin) | admin.fantaf.com | Owner | All of the above + prices, commissions, roles, settings |
+| Customer portal | www.fantaf.xyz | Construction companies, builders | Market, product page, cart, quote with transport, orders, live truck tracking, delivery sites, company users, invoices |
+| Seller portal | sellers.fantaf.xyz | Factories and suppliers | Orders to accept, loading slots, products and prices, loading points, staff, statements |
+| Driver app | driver.fantaf.xyz | Drivers and vehicle owners | Job board with pick-up dates, my trips, trip steps, my pay; owners: Fleet (vehicles, drivers, trips, earnings) |
+| Admin (staff) | ops.fantaf.xyz | FANTAF staff, dispatchers | Orders, trips, dispatch board, sellers, customers, fleet, verifications, payments, disputes |
+| Admin (Super Admin) | admin.fantaf.xyz | Owner | All of the above + prices, commissions, roles, settings |
 
 All addresses are installable home-screen web apps (manifest + service worker per address). Store apps can come
 later (PWABuilder for Google Play).

@@ -57,14 +57,14 @@ How it works:
 
 Set for **Production and Preview** (Settings → Environment Variables), then redeploy:
 
-| Name | Value (placeholder domain, change if the domain changes) |
+| Name | Value (domain fantaf.xyz, chosen by the owner) |
 | --- | --- |
-| `APP_URL` | `https://www.fantaf.com` |
-| `CUSTOMER_HOST` | `www.fantaf.com` |
-| `SELLER_HOST` | `sellers.fantaf.com` |
-| `DRIVER_HOST` | `driver.fantaf.com` |
-| `STAFF_HOST` | `ops.fantaf.com` |
-| `SUPER_ADMIN_HOST` | `admin.fantaf.com` |
+| `APP_URL` | `https://www.fantaf.xyz` |
+| `CUSTOMER_HOST` | `www.fantaf.xyz` |
+| `SELLER_HOST` | `sellers.fantaf.xyz` |
+| `DRIVER_HOST` | `driver.fantaf.xyz` |
+| `STAFF_HOST` | `ops.fantaf.xyz` |
+| `SUPER_ADMIN_HOST` | `admin.fantaf.xyz` |
 
 No secret keys are needed for Phase 1. Supabase keys (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
 `SUPABASE_SECRET_KEY`) arrive in Phase 2, entered only in Vercel.
