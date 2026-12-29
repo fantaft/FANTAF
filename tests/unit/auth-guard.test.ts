@@ -10,10 +10,14 @@ describe("requirePermission (Phase 1: nobody is signed in)", () => {
 });
 
 describe("userHasPermission", () => {
-  const seller: CurrentUser = { id: "00000000-0000-0000-0000-000000000001", roles: ["seller"] };
+  const seller: CurrentUser = { id: "00000000-0000-0000-0000-000000000001", roles: ["seller"], permissions: [] };
 
   it("allows a permission the user's roles grant", () => {
     expect(userHasPermission(seller, "portal.seller")).toBe(true);
+  });
+
+  it("allows a single feature permission granted directly", () => {
+    expect(userHasPermission({ ...seller, permissions: ["sellers.verify"] }, "sellers.verify")).toBe(true);
   });
 
   it("refuses a permission the roles do not grant", () => {

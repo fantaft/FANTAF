@@ -6,11 +6,11 @@ Stack: Next.js 16 (App Router) on Vercel, Supabase (Postgres, Auth, Storage), Re
 
 | Address variable (Vercel) | Local default | App folder | Visitors |
 | --- | --- | --- | --- |
-| `CUSTOMER_HOST` | customer.localhost:3000 | `src/app/customer` | Construction companies, builders |
+| `CUSTOMER_HOST` | customer.localhost:3000 | `src/app/customer` | Visitors and customers: the main site `fantaf.xyz` |
 | `SELLER_HOST` | sellers.localhost:3000 | `src/app/seller` | Factories and suppliers (seller permission) |
 | `DRIVER_HOST` | driver.localhost:3000 | `src/app/driver` | Drivers and vehicle owners (driver permission) |
 | `STAFF_HOST` | ops.localhost:3000 | `src/app/staff` | FANTAF staff (staff permission) |
-| `SUPER_ADMIN_HOST` | admin.localhost:3000 | `src/app/super-admin` | Super Admin (super admin permission) |
+| `SUPER_ADMIN_HOST` | admin.localhost:3000 | `src/app/super-admin` | Super Admin: manages the whole platform |
 
 Other variables: `APP_URL` (the customer address with https://, for links in emails).
 
@@ -23,13 +23,31 @@ How it works:
 - `/api/health` is open on every address and shows what is missing.
 - Variables are read when the app is built, so a change needs a redeploy.
 
+## Who manages what
+
+- `fantaf.xyz` is the public site for visitors and customers. Nothing on it is an admin screen.
+- Everything is managed from the Super Admin address. Super Admin grants roles and single feature permissions to
+  staff, sellers, drivers, owners and customer companies.
+- Staff (`ops.`) only see the features the Super Admin has granted them.
+
 ## Roles and permissions
 
-- Database: `roles`, `permissions`, `role_permissions`, `user_roles`, `profiles`, `audit_log`
-  (`supabase/migrations/0001_foundation.sql`).
+Every feature has its own permission code, named `area.action` (for example `prices.manage`, `seller_orders.accept`).
+There are 40 codes in total, in four groups: portal entry (6), Super Admin and market (25), operations (4),
+and seller, driver, fleet and customer features (5 + 3 + 3 + 4).
+
+- A **role** is a bundle of codes (for example `seller`, `staff`, `dispatcher`). Roles are defined in
+  `supabase/migrations/0001_foundation.sql` and `0002_feature_permissions.sql`.
+- A **single feature permission** can be given to one user on its own, for example `prices.manage` to one staff
+  member. Only the Super Admin can give or remove them (`grant_permission`, `revoke_permission`).
+- The Super Admin holds all 40 codes.
+- Every grant and removal is written to the audit log.
+
+- Database: `roles`, `permissions`, `role_permissions`, `user_roles`, `user_permissions`, `profiles`, `audit_log`
+  (`supabase/migrations/0001_foundation.sql`, `0002_feature_permissions.sql`).
 - Code mirror: `src/lib/permissions.ts`. Keep both in step; `tests/unit/permissions.test.ts` checks the matrix.
-- Browsers can read their own profile and roles. Only `grant_role` and `revoke_role` change roles, and both need
-  the `roles.manage` permission and write to the audit log.
+- Browsers can read their own profile, roles and single permissions. Only `grant_role`, `revoke_role`,
+  `grant_permission` and `revoke_permission` change them, and each needs `roles.manage`.
 - The audit log has no browser access; the server reads it with the secret key after `requirePermission`.
 
 ## Money, dates, languages
@@ -59,8 +77,8 @@ Set for **Production and Preview** (Settings → Environment Variables), then re
 
 | Name | Value (domain fantaf.xyz, chosen by the owner) |
 | --- | --- |
-| `APP_URL` | `https://www.fantaf.xyz` |
-| `CUSTOMER_HOST` | `www.fantaf.xyz` |
+| `APP_URL` | `https://fantaf.xyz` |
+| `CUSTOMER_HOST` | `fantaf.xyz` (the main site; `www.fantaf.xyz` should redirect to it) |
 | `SELLER_HOST` | `sellers.fantaf.xyz` |
 | `DRIVER_HOST` | `driver.fantaf.xyz` |
 | `STAFF_HOST` | `ops.fantaf.xyz` |
