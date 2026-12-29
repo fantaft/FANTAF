@@ -95,3 +95,37 @@ describe("addresses", () => {
     assert.match(res.body, /This page was not found\./);
   });
 });
+
+describe("sign-in and seller screens", () => {
+  it("shows the emailed-link sign-in form on each guarded address", async () => {
+    for (const host of [HOSTS.seller, HOSTS.staff, HOSTS.admin]) {
+      const res = await get("/sign-in", host);
+      assert.equal(res.status, 200);
+      assert.match(res.body, /Send sign-in link/);
+      assert.match(res.body, /name="email"/);
+    }
+  });
+
+  it("sends a bad sign-in callback back to sign-in with a link error", async () => {
+    const res = await get("/auth/callback", HOSTS.seller);
+    assert.ok([302, 307].includes(res.status), `status ${res.status}`);
+    assert.match(res.headers.location, /\/sign-in\?error=link$/);
+  });
+
+  it("shows the sign-in link message on the sign-in page after a bad link", async () => {
+    const res = await get("/sign-in?error=link", HOSTS.seller);
+    assert.match(res.body, /invalid or has expired/);
+  });
+
+  it("shows the public market to visitors (empty when the database is unreachable)", async () => {
+    const res = await get("/", HOSTS.customer);
+    assert.equal(res.status, 200);
+    assert.match(res.body, /Materials from verified sellers/);
+  });
+
+  it("answers the health check as ok once every setting is present", async () => {
+    const res = await get("/api/health", HOSTS.customer);
+    assert.equal(res.status, 200);
+    assert.equal(JSON.parse(res.body).ok, true);
+  });
+});

@@ -1,43 +1,37 @@
-import { AppError, type ErrorCode } from "@/lib/errors";
-import { permissionsFor, type Permission, type RoleCode } from "@/lib/permissions";
+import { AppError, errorCodeFromDatabaseMessage, type ErrorCode } from "@/lib/errors";
+import type { Permission } from "@/lib/permissions";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export type CurrentUser = {
-  id: string;
-  roles: readonly RoleCode[];
-  // Single feature permissions granted directly to this user (beyond their roles).
-  permissions: readonly Permission[];
-};
+export type CurrentUser = { id: string };
 
-// Phase 1: sign-in does not exist yet, so nobody is signed in and every guarded page is refused.
-// Phase 2 replaces this with the Supabase session and checks the database function
-// public.current_user_has_permission (the source of truth), never a value sent by the browser.
+// The signed-in user, or null. The browser never tells us who it is: the session cookie is checked by Supabase.
 export async function getCurrentUser(): Promise<CurrentUser | null> {
-  return null;
-}
-
-export function userHasPermission(user: CurrentUser, permission: Permission): boolean {
-  return permissionsFor(user.roles, user.permissions).has(permission);
-}
-
-// Fails closed: no user -> AUTH_REQUIRED; a user without the permission -> PERMISSION_DENIED.
-export async function requirePermission(permission: Permission): Promise<CurrentUser> {
-  const user = await getCurrentUser();
-  if (!user) throw new AppError("AUTH_REQUIRED");
-  if (!userHasPermission(user, permission)) throw new AppError("PERMISSION_DENIED");
-  return user;
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) return null;
+  return { id: data.user.id };
 }
 
 export type AccessResult = { ok: true; user: CurrentUser } | { ok: false; code: ErrorCode };
 
-// For pages: returns the refusal instead of throwing, so the page can show the message and never build its content.
-// Each guarded page must call this first and return early on refusal (Next sends a page's data even when a layout
-// refuses to render it, so the check cannot live only in a layout).
+// The database decides (current_user_has_permission reads the roles and direct permissions).
+// Fails closed: no session -> AUTH_REQUIRED; no permission -> PERMISSION_DENIED.
 export async function checkPermission(permission: Permission): Promise<AccessResult> {
-  try {
-    const user = await requirePermission(permission);
-    return { ok: true, user };
-  } catch (error) {
-    if (error instanceof AppError) return { ok: false, code: error.code };
-    throw error;
-  }
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { ok: false, code: "AUTH_REQUIRED" };
+  const { data: auth, error: authError } = await supabase.auth.getUser();
+  if (authError || !auth.user) return { ok: false, code: "AUTH_REQUIRED" };
+
+  const { data, error } = await supabase.rpc("current_user_has_permission", { p_permission: permission });
+  if (error) return { ok: false, code: errorCodeFromDatabaseMessage(error.message) };
+  if (data !== true) return { ok: false, code: "PERMISSION_DENIED" };
+  return { ok: true, user: { id: auth.user.id } };
+}
+
+// For actions: throws an AppError the caller turns into a message.
+export async function requirePermission(permission: Permission): Promise<CurrentUser> {
+  const access = await checkPermission(permission);
+  if (!access.ok) throw new AppError(access.code);
+  return access.user;
 }

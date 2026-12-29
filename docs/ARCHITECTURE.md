@@ -86,3 +86,21 @@ Set for **Production and Preview** (Settings → Environment Variables), then re
 
 No secret keys are needed for Phase 1. Supabase keys (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
 `SUPABASE_SECRET_KEY`) arrive in Phase 2, entered only in Vercel.
+
+## Sign-in and Supabase (Phase 2)
+
+- Sign-in: a one-time link sent by email (Supabase Auth, mail through Resend). No passwords are stored or typed.
+- Each address has `/sign-in` (the form) and `/auth/callback` (exchanges the link for a session cookie).
+  The callback addresses must be listed in Supabase → Authentication → URL Configuration.
+- Browser-side keys: the publishable key only. The secret key is not used by the apps; the database functions do the
+  checks (`SECURITY DEFINER`, `search_path = ''`). The proxy refreshes the session on each visit.
+- `requirePermission()` and `checkPermission()` ask the database (`current_user_has_permission`).
+
+### Vercel variables for Phase 2 (Production and Preview)
+
+| Name | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Project URL from Supabase → Project Settings → API |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key from Supabase → Project Settings → API Keys |
+
+These are read at build time, so redeploy after adding them.

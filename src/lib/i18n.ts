@@ -16,3 +16,8 @@ export function translate(locale: Locale, key: MessageKey): string {
 export function messageKeys(locale: Locale): string[] {
   return Object.keys(dictionaries[locale]);
 }
+
+// Text for server and client components on the default language. Keys are checked at compile time.
+export function t(key: MessageKey): string {
+  return translate(DEFAULT_LOCALE, key);
+}

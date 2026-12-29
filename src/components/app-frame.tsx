@@ -1,18 +1,31 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { APPS, type AppKey } from "@/lib/apps";
-import { DEFAULT_LOCALE, translate } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/auth-guard";
+import { signOut } from "@/lib/actions/session";
+import { t } from "@/lib/i18n";
 
-// Header and frame shared by the pages of one address.
-export function AppFrame({ app, children }: { app: AppKey; children: ReactNode }) {
+// Header and frame shared by the pages of one address. Shows sign in or sign out.
+export async function AppFrame({ app, children }: { app: AppKey; children: ReactNode }) {
+  const user = await getCurrentUser();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="bg-charcoal text-white">
-        <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-6 w-1.5 rounded bg-primary" />
-            <span className="text-lg font-bold tracking-wide">{translate(DEFAULT_LOCALE, "app.name")}</span>
+            <span className="text-lg font-bold tracking-wide">{t("app.name")}</span>
           </div>
-          <span className="text-sm text-white/80">{APPS[app].label}</span>
+          <div className="flex items-center gap-4 text-sm">
+            <span className="text-white/80">{APPS[app].label}</span>
+            {user ? (
+              <form action={signOut}>
+                <button type="submit" className="underline underline-offset-4">{t("auth.signOut")}</button>
+              </form>
+            ) : (
+              <Link href="/sign-in" className="underline underline-offset-4">{t("nav.signIn")}</Link>
+            )}
+          </div>
         </div>
         <div className="h-1 bg-primary" />
       </header>

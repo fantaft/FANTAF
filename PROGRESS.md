@@ -3,6 +3,49 @@
 Newest section on top. Status words: **Built** (code done, checks pass), **Live** (SQL returned true and the owner
 confirmed it), **Waiting** (waiting for the owner's answer).
 
+## Phase 2 — Sellers and market
+
+Status: **Built**, waiting for the owner. Branch `phase-2-sellers-market`, not merged to `main`. Not marked live until the owner answers "Returned true" to the migration CHECK.
+
+### What is in place
+
+- Sign-in with a one-time emailed link (no passwords). Each address has `/sign-in` and `/auth/callback`. Sign-out in the header.
+- Sessions are kept fresh by the proxy (`src/lib/supabase/session-proxy.ts`). Every page reads the signed-in user from Supabase, not from the browser.
+- Permission checks now go to the database (`current_user_has_permission`). The Phase 1 stub is gone.
+- Seller area (`sellers` address): register (TIN, phone, address), then wait for FANTAF verification. Verified sellers manage products (price typed in birr, stored in santim) and loading points (inside Ethiopia only).
+- Super Admin sellers page (`/sellers` on the admin address): verify, reject or suspend a seller, set a seller commission and the default commission. Commission is never shown to sellers.
+- Customer address: public market list (verified sellers, active products with stock), read from the `market_products` view.
+- New migration `supabase/migrations/0003_sellers_market.sql`: sellers, loading points, products, platform settings, the new-user profile trigger, the market view, and the checked functions.
+- Error codes added (`SELLER_NOT_VERIFIED`, `SELLER_EXISTS`, `TIN_TAKEN`, `COORDINATES_OUTSIDE_ETHIOPIA`, `PERMISSION_UNKNOWN`, `SIGN_IN_FAILED`, `SIGN_IN_LINK_INVALID`) in English and Amharic.
+- Health check now also lists missing Supabase settings by name.
+
+### Checks run (all passed)
+
+- `npm run lint`, `npm run typecheck`, `npm test` (48 unit tests), `npm run build`
+- `npm run test:db` (local Postgres 16; 0003 adds 89 checks, all passed)
+- `npm run test:e2e` (15 checks, including the sign-in pages, callback, market and health)
+- The migration CHECK query returns true on a freshly migrated database.
+
+### Not tested live (on purpose, and why)
+
+- The sandbox has no Supabase project key, so the emailed sign-in, the callback and real data are NOT tested here. The owner's live test after the steps below is the real check.
+- Amharic text was written by Claude. The owner should have a native speaker review it.
+- Screens show English only for now. The Amharic messages are in place; a language switch comes in a later step.
+
+### Owner steps
+
+1. Supabase → SQL Editor → New query: paste `supabase/migrations/0003_sellers_market.sql` (full text in the chat), run it. Then run its `-- CHECK:` query. Report what it returns.
+2. Supabase → Authentication → URL Configuration: Site URL `https://fantaf.xyz`. Under Redirect URLs add these six, one per line: `https://fantaf.xyz/auth/callback`, `https://www.fantaf.xyz/auth/callback`, `https://sellers.fantaf.xyz/auth/callback`, `https://driver.fantaf.xyz/auth/callback`, `https://ops.fantaf.xyz/auth/callback`, `https://admin.fantaf.xyz/auth/callback`. Save.
+3. Supabase → Authentication → Email Templates → Magic Link: the link must contain `{{ .ConfirmationURL }}` (the default). Save.
+4. Vercel → project → Settings → Environment Variables, for Production AND Preview:
+   - `NEXT_PUBLIC_SUPABASE_URL` = Project URL (Supabase → Project Settings → API)
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = the publishable key (Supabase → Project Settings → API Keys). Do NOT use the secret key.
+   Then Deployments → the latest one → Redeploy. These values are read at build time, so a redeploy is required.
+5. Open `https://fantaf.xyz/api/health`. It should show `"ok": true`.
+6. Test: on `https://sellers.fantaf.xyz/sign-in` enter your email, open the link in the email, then register as a seller. Tell me what you see.
+
+---
+
 ## Phase 1 amendment — feature permissions and main domain
 
 Status: **Live** — migration 0002's CHECK query returned true (owner, 29 Dec 2026). Branch `permissions-per-feature`, not yet merged to `main`.

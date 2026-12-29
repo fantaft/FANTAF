@@ -61,10 +61,12 @@ insert into auth.users (id) values
   ('33333333-3333-3333-3333-333333333333')   -- customer
 on conflict (id) do nothing;
 
+-- Profiles are normally created by the sign-up trigger (migration 0003); make sure they exist.
 insert into public.profiles (id) values
   ('11111111-1111-1111-1111-111111111111'),
   ('22222222-2222-2222-2222-222222222222'),
-  ('33333333-3333-3333-3333-333333333333');
+  ('33333333-3333-3333-3333-333333333333')
+on conflict (id) do nothing;
 
 insert into public.user_roles (user_id, role_code) values
   ('11111111-1111-1111-1111-111111111111', 'super_admin'),

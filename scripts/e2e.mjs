@@ -13,6 +13,9 @@ const TEST_ENV = {
   DRIVER_HOST: "driver.fantaf.test",
   STAFF_HOST: "ops.fantaf.test",
   SUPER_ADMIN_HOST: "admin.fantaf.test",
+  // Closed local port: Supabase calls fail fast, so the pages show their empty or signed-out state.
+  NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:9",
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "e2e-publishable-key",
 };
 
 function run(command, args, options) {
