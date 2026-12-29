@@ -5,7 +5,7 @@ confirmed it), **Waiting** (waiting for the owner's answer).
 
 ## Phase 2 — Sellers and market
 
-Status: **Built**, waiting for the owner. Branch `phase-2-sellers-market`, not merged to `main`. Not marked live until the owner answers "Returned true" to the migration CHECK.
+Status: **Live** — migration 0003 CHECK returned true and the owner confirmed the live site (sign-in page, health check ok, 29 Dec 2026). Promoted to production from branch `phase-2-sellers-market`; not yet merged to `main`.
 
 ### What is in place
 
