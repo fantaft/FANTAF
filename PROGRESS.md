@@ -5,14 +5,14 @@ confirmed it), **Waiting** (waiting for the owner's answer).
 
 ## Phase 1 amendment — feature permissions and main domain
 
-Status: **Built, waiting for the owner's SQL check** (branch `permissions-per-feature`, not merged).
+Status: **Live** — migration 0002's CHECK query returned true (owner, 29 Dec 2026). Branch `permissions-per-feature`, not yet merged to `main`.
 
 - Main domain is `fantaf.xyz` (visitors and customers). Everything is managed from the Super Admin address.
 - One permission per feature: 40 codes in total (see `docs/ARCHITECTURE.md`). Each role is a bundle of them.
 - Single feature permissions can be given to one user by the Super Admin (`grant_permission`, `revoke_permission`).
 - New migration `supabase/migrations/0002_feature_permissions.sql` (additive; 0001 unchanged). Its CHECK should return true.
 - Tests: 35 unit tests and 45 database checks pass locally.
-- Not tested live: the sandbox cannot reach fantaf.xyz; the owner confirms the live site.
+- Not tested live from the sandbox (it cannot reach fantaf.xyz); the owner checks the live site.
 
 ### Owner steps
 1. Supabase SQL Editor: run `0002_feature_permissions.sql`, then its `-- CHECK:` query. Report the result.
