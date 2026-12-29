@@ -5,7 +5,7 @@ confirmed it), **Waiting** (waiting for the owner's answer).
 
 ## Phase 1 — Foundation
 
-Status: **Built, waiting for the owner's SQL check** (branch `phase-1-foundation`, not yet merged to `main`).
+Status: **Live** — the owner's Supabase CHECK query returned true (29 Dec 2026). Code is on branch `phase-1-foundation`, not yet merged to `main`.
 
 ### What is in place
 
@@ -57,5 +57,5 @@ Status: **Built, waiting for the owner's SQL check** (branch `phase-1-foundation
 
 ### Next steps
 
-- Owner returns the SQL check result. When it is "true", set this phase to **Live** and merge the branch to `main`.
+- Merge `phase-1-foundation` to `main` (waiting for the owner's go-ahead, because `main` drives the Vercel production deploy).
 - Phase 2: sellers and market (sign-in, seller sign-up and verification, products, loading points, commission).
