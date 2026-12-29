@@ -5,7 +5,7 @@ confirmed it), **Waiting** (waiting for the owner's answer).
 
 ## Phase 3 — Customers and ordering
 
-Status: **Built**, waiting for the owner. Branch `phase-3-customers-ordering`, not merged to `main`. Not live until the owner runs migration 0004 and answers "Returned true" to its CHECK query.
+Status: **Live** — migration 0004 CHECK returned true (owner, 29 Dec 2026). Merged to `main` on the owner's instruction.
 
 ### What is in place
 
