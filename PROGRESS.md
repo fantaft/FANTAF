@@ -5,7 +5,7 @@ confirmed it), **Waiting** (waiting for the owner's answer).
 
 ## Phase A — Accounts, request forms and two-factor sign-in
 
-Status: **Built in part, Waiting** — migration `0005_accounts.sql` is written and tested locally. Not yet run in Supabase, so not live.
+Status: **Migration live, app screens Built in part** — migration 0005 CHECK returned true (owner, 29 Dec 2026). The request forms, Super Admin queue, domain page and sign-in screens are not built yet.
 
 ### What is in place (database)
 
@@ -26,7 +26,7 @@ Status: **Built in part, Waiting** — migration `0005_accounts.sql` is written 
 
 ### Owner steps
 
-- Run `supabase/migrations/0005_accounts.sql` in the Supabase SQL Editor (the file is in the repository's `supabase/migrations` folder). Ask me for the check result.
+- Done: `supabase/migrations/0005_accounts.sql` run in the Supabase SQL Editor; CHECK returned true.
 - Supabase Dashboard → Authentication → Sign In / Providers: confirm "Allow new users to sign up" is **off**.
 - Supabase Dashboard → Authentication → Multi-Factor: TOTP enabled.
 - Vercel → Project → Settings → Environment Variables: `SUPABASE_SECRET_KEY` for Production and Preview (set in Vercel only).
